@@ -1,0 +1,16 @@
+[project]
+name = "yt2mp3"
+version = "0.1.0"
+description = "本地网页版 YouTube → MP3：粘贴链接即下"
+requires-python = ">=3.10"
+dependencies = [
+    "flask",
+    "yt-dlp[default]",
+]
+
+[project.scripts]
+yt2mp3 = "yt2mp3.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
