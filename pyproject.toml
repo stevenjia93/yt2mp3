@@ -2,7 +2,15 @@
 name = "yt2mp3"
 version = "0.1.0"
 description = "本地网页版 YouTube → MP3：粘贴链接即下"
+readme = "README.md"
 requires-python = ">=3.10"
+license = { file = "LICENSE" }
+keywords = ["youtube", "mp3", "yt-dlp", "flask"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+]
 dependencies = [
     "flask",
     "yt-dlp[default]",
@@ -10,6 +18,11 @@ dependencies = [
 
 [project.scripts]
 yt2mp3 = "yt2mp3.app:main"
+
+[project.urls]
+Homepage = "https://github.com/stevenjia93/yt2mp3"
+Repository = "https://github.com/stevenjia93/yt2mp3"
+Issues = "https://github.com/stevenjia93/yt2mp3/issues"
 
 [build-system]
 requires = ["hatchling"]

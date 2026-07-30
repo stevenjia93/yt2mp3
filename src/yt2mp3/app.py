@@ -8,7 +8,7 @@ import webbrowser
 from pathlib import Path
 
 import yt_dlp
-from flask import Flask, request, send_file, jsonify
+from flask import Flask, after_this_request, jsonify, request, send_file
 
 app = Flask(__name__)
 
@@ -104,10 +104,16 @@ def download():
     if not re.match(r"^https?://", url):
         return jsonify(error="链接格式不对"), 400
 
-    tmpdir = tempfile.mkdtemp(prefix="yt2mp3_")
+    tmpdir = Path(tempfile.mkdtemp(prefix="yt2mp3_"))
+
+    @after_this_request
+    def cleanup(response):
+        shutil.rmtree(tmpdir, ignore_errors=True)
+        return response
+
     opts = {
         "format": "bestaudio/best",
-        "outtmpl": str(Path(tmpdir) / "%(title)s.%(ext)s"),
+        "outtmpl": str(tmpdir / "%(title)s.%(ext)s"),
         "postprocessors": [{
             "key": "FFmpegExtractAudio",
             "preferredcodec": "mp3",
@@ -123,7 +129,7 @@ def download():
     except yt_dlp.utils.DownloadError as e:
         return jsonify(error=str(e).split(";")[0][:200]), 500
 
-    mp3s = list(Path(tmpdir).glob("*.mp3"))
+    mp3s = list(tmpdir.glob("*.mp3"))
     if not mp3s:
         return jsonify(error="转换后没有找到 mp3 文件"), 500
     f = mp3s[0]
